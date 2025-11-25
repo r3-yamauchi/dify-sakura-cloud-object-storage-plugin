@@ -1,0 +1,75 @@
+identity:
+  name: object_list
+  author: r3-yamauchi
+  label:
+    en_US: List Objects
+    ja_JP: オブジェクト一覧取得
+description:
+  human:
+    en_US: List objects in a bucket.
+    ja_JP: バケット内のオブジェクト一覧を取得します。
+  llm: List objects in a specific bucket, optionally filtered by a prefix.
+parameters:
+  - name: bucket_name
+    type: string
+    required: true
+    label:
+      en_US: Bucket Name
+      ja_JP: バケット名
+    human_description:
+      en_US: The name of the bucket.
+      ja_JP: バケット名。
+    form: form
+  - name: prefix
+    type: string
+    required: false
+    label:
+      en_US: Prefix
+      ja_JP: プレフィックス
+    human_description:
+      en_US: Limits the response to keys that begin with the specified prefix.
+      ja_JP: 指定したプレフィックスで始まるキーのみを返します。
+    form: form
+  - name: access_key_id
+    type: string
+    required: false
+    label:
+      en_US: Access Key ID (override)
+      ja_JP: アクセスキー ID（上書き）
+    human_description:
+      en_US: Optional Access Key ID override for this invocation.
+      ja_JP: この実行でのみ使用するアクセスキー ID（任意）。
+    form: form
+  - name: secret_access_key
+    type: string
+    required: false
+    label:
+      en_US: Secret Access Key (override)
+      ja_JP: シークレットアクセスキー（上書き）
+    human_description:
+      en_US: Optional Secret Access Key override for this invocation.
+      ja_JP: この実行でのみ使用するシークレットアクセスキー（任意）。
+    form: form
+  - name: endpoint_url
+    type: string
+    required: false
+    label:
+      en_US: Endpoint URL (override)
+      ja_JP: エンドポイント URL（上書き）
+    human_description:
+      en_US: Optional endpoint URL override such as https://s3.isk01.sakurastorage.jp.
+      ja_JP: https://s3.isk01.sakurastorage.jp など任意のエンドポイント URL。
+    form: form
+  - name: region_name
+    type: string
+    required: false
+    label:
+      en_US: Region Name (override)
+      ja_JP: リージョン名（上書き）
+    human_description:
+      en_US: Optional region name override, e.g. jp-north-1.
+      ja_JP: jp-north-1 など任意のリージョン名。
+    form: form
+extra:
+  python:
+    source: tools/object_list.py

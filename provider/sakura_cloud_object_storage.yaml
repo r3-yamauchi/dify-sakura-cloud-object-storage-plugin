@@ -1,0 +1,76 @@
+identity:
+  author: r3-yamauchi
+  name: sakura_cloud_object_storage
+  label:
+    en_US: Sakura Cloud Object Storage Tools
+    ja_JP: さくらのクラウド オブジェクトストレージ
+  description:
+    en_US: Tools for Sakura Cloud Object Storage service
+    ja_JP: さくらのクラウド オブジェクトストレージ サービスを使用するツール集
+  icon: icon.svg
+  tags:
+    - productivity
+    - utilities
+credentials_schema:
+  - name: access_key_id
+    label:
+      en_US: Access Key ID
+      ja_JP: アクセスキー ID
+    type: secret-input
+    required: false
+    placeholder:
+      en_US: Enter your Access Key ID (optional)
+      ja_JP: （任意）アクセスキー ID を入力
+    description:
+      en_US: Optional Access Key ID for Sakura Cloud Object Storage. Can be overridden per tool.
+      ja_JP: 任意のアクセスキー ID。各ツールのパラメータで上書きできます。
+  - name: secret_access_key
+    label:
+      en_US: Secret Access Key
+      ja_JP: シークレットアクセスキー
+    type: secret-input
+    required: false
+    placeholder:
+      en_US: Enter your Secret Access Key (optional)
+      ja_JP: （任意）シークレットアクセスキーを入力
+    description:
+      en_US: Optional Secret Access Key for Sakura Cloud Object Storage. Can be overridden per tool.
+      ja_JP: 任意のシークレットアクセスキー。各ツールのパラメータで上書きできます。
+  - name: endpoint_url
+    label:
+      en_US: Endpoint URL
+      ja_JP: エンドポイント URL
+    type: text-input
+    required: false
+    default: https://s3.isk01.sakurastorage.jp
+    placeholder:
+      en_US: https://s3.isk01.sakurastorage.jp
+      ja_JP: https://s3.isk01.sakurastorage.jp
+    description:
+      en_US: Optional endpoint URL. Defaults to 'https://s3.isk01.sakurastorage.jp' and can be overridden in tool parameters.
+      ja_JP: 任意のエンドポイント URL。デフォルトは 'https://s3.isk01.sakurastorage.jp' で、ツールのパラメータで上書きできます。
+  - name: region_name
+    label:
+      en_US: Region Name
+      ja_JP: リージョン名
+    type: text-input
+    required: false
+    default: jp-north-1
+    placeholder:
+      en_US: jp-north-1
+      ja_JP: jp-north-1
+    description:
+      en_US: Optional region name. Defaults to 'jp-north-1' and can be overridden in tool parameters.
+      ja_JP: 任意のリージョン名。デフォルトは 'jp-north-1' で、ツールのパラメータで上書きできます。
+tools:
+  - tools/file_uploader.yaml
+  - tools/file_download.yaml
+  - tools/operator.yaml
+  - tools/bucket_list.yaml
+  - tools/bucket_create.yaml
+  - tools/object_list.yaml
+  - tools/object_delete.yaml
+  - tools/object_metadata.yaml
+extra:
+  python:
+    source: provider/sakura_cloud_object_storage.py

@@ -1,0 +1,55 @@
+identity:
+  name: bucket_list
+  author: r3-yamauchi
+  label:
+    en_US: List Buckets
+    ja_JP: バケット一覧取得
+description:
+  human:
+    en_US: List all buckets in your Sakura Cloud Object Storage account.
+    ja_JP: さくらのクラウド オブジェクトストレージ アカウント内のすべてのバケットを一覧表示します。
+  llm: List all buckets in the Sakura Cloud Object Storage account.
+parameters:
+  - name: access_key_id
+    type: string
+    required: false
+    label:
+      en_US: Access Key ID (override)
+      ja_JP: アクセスキー ID（上書き）
+    human_description:
+      en_US: Optional Access Key ID override for this invocation.
+      ja_JP: この実行にのみ適用されるアクセスキー ID（任意）。
+    form: form
+  - name: secret_access_key
+    type: string
+    required: false
+    label:
+      en_US: Secret Access Key (override)
+      ja_JP: シークレットアクセスキー（上書き）
+    human_description:
+      en_US: Optional Secret Access Key override for this invocation.
+      ja_JP: この実行にのみ適用されるシークレットアクセスキー（任意）。
+    form: form
+  - name: endpoint_url
+    type: string
+    required: false
+    label:
+      en_US: Endpoint URL (override)
+      ja_JP: エンドポイント URL（上書き）
+    human_description:
+      en_US: Optional endpoint URL override such as https://s3.isk01.sakurastorage.jp.
+      ja_JP: https://s3.isk01.sakurastorage.jp などの任意エンドポイント URL。
+    form: form
+  - name: region_name
+    type: string
+    required: false
+    label:
+      en_US: Region Name (override)
+      ja_JP: リージョン名（上書き）
+    human_description:
+      en_US: Optional region name override, e.g. jp-north-1.
+      ja_JP: jp-north-1 など任意のリージョン名。
+    form: form
+extra:
+  python:
+    source: tools/bucket_list.py

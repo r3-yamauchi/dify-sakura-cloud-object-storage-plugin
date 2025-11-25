@@ -1,0 +1,75 @@
+identity:
+  name: object_metadata
+  author: r3-yamauchi
+  label:
+    en_US: Get Object Metadata
+    ja_JP: オブジェクトメタデータ取得
+description:
+  human:
+    en_US: Get metadata of an object.
+    ja_JP: オブジェクトのメタデータを取得します。
+  llm: Retrieve metadata for a specific object in a bucket.
+parameters:
+  - name: bucket_name
+    type: string
+    required: true
+    label:
+      en_US: Bucket Name
+      ja_JP: バケット名
+    human_description:
+      en_US: The name of the bucket.
+      ja_JP: バケット名。
+    form: form
+  - name: object_key
+    type: string
+    required: true
+    label:
+      en_US: Object Key
+      ja_JP: オブジェクトキー
+    human_description:
+      en_US: The key of the object.
+      ja_JP: オブジェクトキー。
+    form: form
+  - name: access_key_id
+    type: string
+    required: false
+    label:
+      en_US: Access Key ID (override)
+      ja_JP: アクセスキー ID（上書き）
+    human_description:
+      en_US: Optional Access Key ID override for this invocation.
+      ja_JP: この実行でのみ使用するアクセスキー ID（任意）。
+    form: form
+  - name: secret_access_key
+    type: string
+    required: false
+    label:
+      en_US: Secret Access Key (override)
+      ja_JP: シークレットアクセスキー（上書き）
+    human_description:
+      en_US: Optional Secret Access Key override for this invocation.
+      ja_JP: この実行でのみ使用するシークレットアクセスキー（任意）。
+    form: form
+  - name: endpoint_url
+    type: string
+    required: false
+    label:
+      en_US: Endpoint URL (override)
+      ja_JP: エンドポイント URL（上書き）
+    human_description:
+      en_US: Optional endpoint URL override such as https://s3.isk01.sakurastorage.jp.
+      ja_JP: https://s3.isk01.sakurastorage.jp など任意のエンドポイント URL。
+    form: form
+  - name: region_name
+    type: string
+    required: false
+    label:
+      en_US: Region Name (override)
+      ja_JP: リージョン名（上書き）
+    human_description:
+      en_US: Optional region name override, e.g. jp-north-1.
+      ja_JP: jp-north-1 など任意のリージョン名。
+    form: form
+extra:
+  python:
+    source: tools/object_metadata.py

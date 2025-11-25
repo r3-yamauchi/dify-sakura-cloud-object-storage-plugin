@@ -1,0 +1,117 @@
+identity:
+  name: operator
+  author: r3-yamauchi
+  label:
+    en_US: S3 Operator
+    ja_JP: S3 オペレーター
+description:
+  human:
+    en_US: Read/Write text content or generate presigned URLs.
+    ja_JP: テキストコンテンツの読み書き、または署名付きURLの生成を行います。
+  llm: Perform read or write operations on S3 objects, or generate presigned URLs.
+parameters:
+  - name: s3_uri
+    type: string
+    required: true
+    label:
+      en_US: S3 URI
+      ja_JP: S3 URI
+    human_description:
+      en_US: "The S3 URI (e.g., s3://bucket-name/path/to/file.txt)."
+      ja_JP: "S3 URI (例: s3://bucket-name/path/to/file.txt)。"
+    form: form
+  - name: operation_type
+    type: select
+    required: true
+    default: read
+    options:
+      - value: read
+        label:
+          en_US: Read
+          ja_JP: 読み込み
+      - value: write
+        label:
+          en_US: Write
+          ja_JP: 書き込み
+    label:
+      en_US: Operation Type
+      ja_JP: 操作タイプ
+    human_description:
+      en_US: The type of operation to perform (read or write).
+      ja_JP: 実行する操作のタイプ（読み込みまたは書き込み）。
+    form: form
+  - name: text_content
+    type: string
+    required: false
+    label:
+      en_US: Text Content
+      ja_JP: テキストコンテンツ
+    human_description:
+      en_US: The text content to write (required for write operation).
+      ja_JP: 書き込むテキストコンテンツ（書き込み操作の場合に必須）。
+    form: form
+  - name: generate_presign_url
+    type: boolean
+    required: false
+    default: false
+    label:
+      en_US: Generate Presigned URL
+      ja_JP: 署名付きURLを生成
+    human_description:
+      en_US: If true, returns a presigned URL instead of the content (for read) or after writing (for write).
+      ja_JP: trueの場合、コンテンツ（読み込み時）の代わりに、または書き込み後に署名付きURLを返します。
+    form: form
+  - name: presign_expiry
+    type: number
+    required: false
+    default: 3600
+    label:
+      en_US: Presigned URL Expiry
+      ja_JP: 署名付きURL有効期限
+    human_description:
+      en_US: "Expiry time in seconds for the presigned URL (default: 3600)."
+      ja_JP: "署名付きURLの有効期限（秒）（デフォルト: 3600）。"
+    form: form
+  - name: access_key_id
+    type: string
+    required: false
+    label:
+      en_US: Access Key ID (override)
+      ja_JP: アクセスキー ID（上書き）
+    human_description:
+      en_US: Optional Access Key ID override for this invocation.
+      ja_JP: この実行にのみ適用されるアクセスキー ID（任意）。
+    form: form
+  - name: secret_access_key
+    type: string
+    required: false
+    label:
+      en_US: Secret Access Key (override)
+      ja_JP: シークレットアクセスキー（上書き）
+    human_description:
+      en_US: Optional Secret Access Key override for this invocation.
+      ja_JP: この実行にのみ適用されるシークレットアクセスキー（任意）。
+    form: form
+  - name: endpoint_url
+    type: string
+    required: false
+    label:
+      en_US: Endpoint URL (override)
+      ja_JP: エンドポイント URL（上書き）
+    human_description:
+      en_US: Optional endpoint URL override such as https://s3.isk01.sakurastorage.jp.
+      ja_JP: https://s3.isk01.sakurastorage.jp などの任意エンドポイント URL。
+    form: form
+  - name: region_name
+    type: string
+    required: false
+    label:
+      en_US: Region Name (override)
+      ja_JP: リージョン名（上書き）
+    human_description:
+      en_US: Optional region name override, e.g. jp-north-1.
+      ja_JP: jp-north-1 など任意のリージョン名。
+    form: form
+extra:
+  python:
+    source: tools/operator.py

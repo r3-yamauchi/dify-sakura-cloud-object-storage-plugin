@@ -1,0 +1,85 @@
+identity:
+  name: file_uploader
+  author: r3-yamauchi
+  label:
+    en_US: Upload File
+    ja_JP: ファイルアップロード
+description:
+  human:
+    en_US: Upload a file to Sakura Cloud Object Storage.
+    ja_JP: さくらのクラウド オブジェクトストレージにファイルをアップロードします。
+  llm: Upload a file to a specific bucket in Sakura Cloud Object Storage.
+parameters:
+  - name: bucket_name
+    type: string
+    required: true
+    label:
+      en_US: Bucket Name
+      ja_JP: バケット名
+    human_description:
+      en_US: The name of the bucket.
+      ja_JP: バケット名。
+    form: form
+  - name: file
+    type: file
+    required: true
+    label:
+      en_US: File
+      ja_JP: ファイル
+    human_description:
+      en_US: The file to upload.
+      ja_JP: アップロードするファイル。
+    form: form
+  - name: object_key
+    type: string
+    required: false
+    label:
+      en_US: Object Key
+      ja_JP: オブジェクトキー
+    human_description:
+      en_US: The key (path) for the uploaded object. If not provided, the filename will be used.
+      ja_JP: アップロード後のオブジェクトキー（パス）。指定しない場合はファイル名が使用されます。
+    form: form
+  - name: access_key_id
+    type: string
+    required: false
+    label:
+      en_US: Access Key ID (override)
+      ja_JP: アクセスキー ID（上書き）
+    human_description:
+      en_US: Optional Access Key ID that overrides the provider setting for this run.
+      ja_JP: この実行でのみプロバイダー設定を上書きするアクセスキー ID（任意）。
+    form: form
+  - name: secret_access_key
+    type: string
+    required: false
+    label:
+      en_US: Secret Access Key (override)
+      ja_JP: シークレットアクセスキー（上書き）
+    human_description:
+      en_US: Optional Secret Access Key that overrides the provider setting for this run.
+      ja_JP: この実行でのみプロバイダー設定を上書きするシークレットアクセスキー（任意）。
+    form: form
+  - name: endpoint_url
+    type: string
+    required: false
+    label:
+      en_US: Endpoint URL (override)
+      ja_JP: エンドポイント URL（上書き）
+    human_description:
+      en_US: Optional endpoint URL override such as https://s3.isk01.sakurastorage.jp.
+      ja_JP: https://s3.isk01.sakurastorage.jp などの任意エンドポイント URL 上書き。
+    form: form
+  - name: region_name
+    type: string
+    required: false
+    label:
+      en_US: Region Name (override)
+      ja_JP: リージョン名（上書き）
+    human_description:
+      en_US: Optional region name override, e.g. jp-north-1.
+      ja_JP: jp-north-1 などリージョン名の任意上書き。
+    form: form
+extra:
+  python:
+    source: tools/file_uploader.py
